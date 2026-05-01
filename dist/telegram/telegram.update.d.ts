@@ -1,0 +1,30 @@
+import { Context, Telegraf } from 'telegraf';
+import { MenuService } from '../menu/menu.service';
+import { OrderService } from '../order/order.service';
+import { SessionService } from '../session/session.service';
+import { AdminService } from '../admin/admin.service';
+export declare class TelegramUpdate {
+    private readonly bot;
+    private readonly menuService;
+    private readonly orderService;
+    private readonly sessionService;
+    private readonly adminService;
+    constructor(bot: Telegraf<Context>, menuService: MenuService, orderService: OrderService, sessionService: SessionService, adminService: AdminService);
+    onStart(ctx: Context): Promise<void>;
+    onText(ctx: Context): Promise<void>;
+    onCallbackQuery(ctx: Context): Promise<void>;
+    private showCategory;
+    showItem(ctx: Context): Promise<void>;
+    private sendItemDetail;
+    private showCart;
+    private askDeliveryType;
+    private handleDeliveryType;
+    private askAddress;
+    private handleAddress;
+    onLocation(ctx: Context): Promise<void>;
+    private askPhone;
+    private handlePhone;
+    onContact(ctx: Context): Promise<void>;
+    private showConfirm;
+    private handleConfirm;
+}
